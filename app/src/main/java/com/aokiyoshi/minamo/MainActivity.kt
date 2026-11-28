@@ -1,6 +1,7 @@
 package com.aokiyoshi.minamo
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
@@ -8,13 +9,22 @@ import android.os.Bundle
 import android.view.View
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : ComponentActivity() {
+
+    private companion object {
+        const val APP_URL = "file:///android_asset/index.html"
+    }
 
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
 
@@ -45,6 +55,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.statusBars())
+        }
 
         val webView = WebView(this).apply {
             // Prevents the white screen flash on startup by matching a dark theme background
@@ -62,7 +76,24 @@ class MainActivity : ComponentActivity() {
                 allowContentAccess = true
             }
 
-            webViewClient = WebViewClient()
+            webViewClient = object : WebViewClient() {
+                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                    val uri = request.url
+                    if (uri.buildUpon().fragment(null).build().toString() == APP_URL) return false
+
+                    if (request.isForMainFrame && uri.scheme == "https" && !uri.host.isNullOrBlank()) {
+                        val browser = Intent(Intent.ACTION_VIEW, uri).apply {
+                            selector = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_BROWSER)
+                        }
+                        try {
+                            startActivity(browser)
+                        } catch (_: ActivityNotFoundException) {
+                            Toast.makeText(this@MainActivity, "No browser available to open this link.", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                    return true
+                }
+            }
 
             // NEW in V1.0.2: lets the page save its backup file into Downloads.
             // The name "MinamoApp" must stay exactly like this: the page looks for it.
@@ -95,7 +126,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            loadUrl("file:///android_asset/index.html")
+            loadUrl(APP_URL)
         }
 
         setContentView(webView)
