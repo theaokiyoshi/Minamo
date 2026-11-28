@@ -1,37 +1,31 @@
 # Minamo
 
-A free, lightweight anime discovery and tracking app by **Aoki Yoshi**.
-Find what to watch, see what airs today, and keep track of everything you watch. All on your own device.
+Minamo is an anime tracker for Android and the web by **Aoki Yoshi**. Find a show, see when it airs in your time zone, and keep track of the episodes you've watched. Your Library and notes stay on your device. No account or ads.
 
-**Try it online:** https://theaokiyoshi.github.io/Minamo/
+## Use Minamo
+
+- **Web** — [Open Minamo in your browser](https://theaokiyoshi.github.io/Minamo/).
+- **Android** — [Download the signed APK from GitHub Releases](https://github.com/theaokiyoshi/Minamo/releases) and open it on a device running Android 7.0 or later.
+
+## Updating the Android app to V1.1
+
+If Android accepts the update in place, open V1.1 to migrate your V1.0.2 Library, watched episodes, notes, font, and title language.
+
+If Android reports a signing conflict or asks you to uninstall, **export a backup before removing the old app**. In V1.0.2, open Settings and choose **Export backup**. Confirm that the JSON file is in Downloads and contains your saved entries. Then uninstall the old copy, install V1.1, and choose **Settings → Data → Import**. V1.1 accepts V1.0.2 backups.
 
 ## Features
 
-- **Discover**: trending, popular, new and upcoming anime
-- **Schedule**: a monthly calendar of what airs each day
-- **Search**: 134 tags and detailed filters (genres, format, status, season, year, rating and more)
-- **Library**: Watching, Planning, Completed, On hold and Dropped, with episode tracking and notes
-- **Details**: synopsis, rating, episodes, characters, staff, related anime and where to watch
-- **Your style**: four themes, accent colours, four fonts and three corner styles
-- **Backup**: export and import your lists and settings
+- **Discover** has a swipeable featured carousel and rows for the current season, popular anime, new releases, and upcoming shows.
+- **Schedule** groups each day's episodes by local airtime, with a 12- or 24-hour clock.
+- **Search** supports genres, tags, formats, status, season, year, score, episode count, and country.
+- **Library** has five watch statuses, episode progress, personal notes, and several ways to sort your list.
+- **Anime pages** bring together the synopsis, episode details, next scheduled airing, characters, staff, recommendations, and external viewing links where available.
+- **Appearance** includes Dark and OLED themes, custom accent colours, four bundled fonts, and English, Romaji, or Native titles.
 
-## Install
+## Android project
 
-**Android:** download the latest `Minamo.apk` from the [Releases](https://github.com/theaokiyoshi/Minamo/releases) page, open it and allow the install when Android asks.
-
-**Any device:** open the link above in your browser. You can add it to your home screen from the browser menu.
-
-An internet connection is needed to load anime data.
-
-## Privacy
-
-There are no accounts and no ads. Your bookmarks, notes and settings are stored only on your device. Use Settings > Data to back them up.
+The Android app uses Kotlin and a WebView. Its interface is in `app/src/main/assets/index.html`, alongside the four font files. Open the project in Android Studio and run the `app` module to try it locally.
 
 ## Credits
 
-- Created by Aoki Yoshi
-- Anime data, ratings and schedules by [AniList](https://anilist.co)
-- Episode titles and streaming links via [Jikan](https://jikan.moe) and [MyAnimeList](https://myanimelist.net)
-- Built with help from Claude by Anthropic
-
-Minamo is not affiliated with AniList or MyAnimeList. It does not host or stream any anime. It only links to the official platforms where each show is available.
+AniList provides the catalogue, ratings, and airing schedules. Jikan supplies additional MyAnimeList information for episodes and streaming links. Minamo is an independent project. [AniList](https://anilist.co) · [Jikan](https://jikan.moe) · [MyAnimeList](https://myanimelist.net)
